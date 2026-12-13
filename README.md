@@ -12,6 +12,11 @@ Daily notes on what I'm learning in tech: short, practical write-ups I can come 
 | [`devops/`](devops/) | Docker, Kubernetes, CI/CD, IaC, cloud |
 | [`web-development/`](web-development/) | Frontend, backend, performance, web APIs |
 | [`digital-marketing/`](digital-marketing/) | SEO, analytics, content, paid ads, email |
+| [`cloud/`](cloud/) | Cloud fundamentals, IAM, storage, networking, cost |
+| [`data-engineering/`](data-engineering/) | SQL, pipelines, data modelling, warehouses |
+| [`cybersecurity/`](cybersecurity/) | Web security, secure coding, auth, threats |
+| [`python/`](python/) | Core Python features, idioms, standard library |
+| [`system-design/`](system-design/) | Scalability, caching, databases, architecture patterns |
 
 ## Note format
 
