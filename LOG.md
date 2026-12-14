@@ -1,5 +1,13 @@
 # Learning Log
 
+## 2026-12-14
+- AI: [Text Embeddings and Cosine Similarity](ai/2026-12-14-embeddings-and-cosine-similarity.md)
+- Machine Learning: [Precision, Recall and F1 Score](machine-learning/2026-12-14-precision-recall-f1.md)
+- MLOps: [Shadow and Canary Deployments for ML Models](mlops/2026-12-14-shadow-and-canary-deployments.md)
+- DevOps: [Kubernetes Liveness, Readiness and Startup Probes](devops/2026-12-14-kubernetes-probes.md)
+- Web Development: [CORS (Cross-Origin Resource Sharing) Explained](web-development/2026-12-14-cors-explained.md)
+- Digital Marketing: [A/B Testing Landing Pages and Statistical Significance](digital-marketing/2026-12-14-ab-testing-significance.md)
+
 ## 2026-12-13
 - AI: [Retrieval-Augmented Generation (RAG)](ai/2026-12-13-retrieval-augmented-generation.md)
 - Machine Learning: [The Bias–Variance Tradeoff](machine-learning/2026-12-13-bias-variance-tradeoff.md)
