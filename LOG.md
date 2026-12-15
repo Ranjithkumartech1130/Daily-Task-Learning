@@ -1,5 +1,13 @@
 # Learning Log
 
+## 2026-12-15
+- Python: [Python Decorators and functools.wraps](python/2026-12-15-decorators-and-functools-wraps.md)
+- System Design: [Rate Limiting with the Token Bucket Algorithm](system-design/2026-12-15-rate-limiting-token-bucket.md)
+- Cybersecurity: [Storing Passwords Safely: Hashing, Salts and Slow Algorithms](cybersecurity/2026-12-15-password-hashing-salts.md)
+- Data Engineering: [Idempotent Data Pipelines with Upserts](data-engineering/2026-12-15-idempotent-pipelines-upserts.md)
+- Cloud: [Amazon S3 Presigned URLs](cloud/2026-12-15-s3-presigned-urls.md)
+- Machine Learning: [K-Fold Cross-Validation and Avoiding Data Leakage](machine-learning/2026-12-15-k-fold-cross-validation.md)
+
 ## 2026-12-14
 - AI: [Text Embeddings and Cosine Similarity](ai/2026-12-14-embeddings-and-cosine-similarity.md)
 - Machine Learning: [Precision, Recall and F1 Score](machine-learning/2026-12-14-precision-recall-f1.md)
