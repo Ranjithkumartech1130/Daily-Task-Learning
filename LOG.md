@@ -1,5 +1,13 @@
 # Learning Log
 
+## 2026-12-16
+- AI: [Tokenization and Byte-Pair Encoding (BPE) in LLMs](ai/2026-12-16-tokenization-and-bpe.md)
+- MLOps: [Training–Serving Skew and How to Prevent It](mlops/2026-12-16-training-serving-skew.md)
+- DevOps: [Docker Compose: Healthchecks and Startup Order with depends_on](devops/2026-12-16-docker-compose-healthchecks.md)
+- Web Development: [HTTP Caching: Cache-Control, ETag and 304 Not Modified](web-development/2026-12-16-http-caching-cache-control-etag.md)
+- Digital Marketing: [Funnel Metrics: CTR, Conversion Rate, CAC, ROAS and LTV](digital-marketing/2026-12-16-funnel-metrics-cac-ltv-roas.md)
+- Data Engineering: [Slowly Changing Dimensions (SCD) Type 2](data-engineering/2026-12-16-slowly-changing-dimensions-type-2.md)
+
 ## 2026-12-15
 - Python: [Python Decorators and functools.wraps](python/2026-12-15-decorators-and-functools-wraps.md)
 - System Design: [Rate Limiting with the Token Bucket Algorithm](system-design/2026-12-15-rate-limiting-token-bucket.md)
