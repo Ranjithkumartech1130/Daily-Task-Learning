@@ -1,5 +1,13 @@
 # Learning Log
 
+## 2026-12-17
+- AI: [Chunking Strategies for RAG](ai/2026-12-17-chunking-strategies-for-rag.md)
+- Machine Learning: [Feature Scaling: Standardization vs. Min-Max Normalization](machine-learning/2026-12-17-feature-scaling.md)
+- Python: [Context Managers and the `with` Statement](python/2026-12-17-context-managers-with-statement.md)
+- System Design: [Consistent Hashing](system-design/2026-12-17-consistent-hashing.md)
+- Cybersecurity: [JSON Web Tokens (JWT): Structure and Common Pitfalls](cybersecurity/2026-12-17-jwt-structure-and-pitfalls.md)
+- Cloud: [VPC Basics: CIDR, Public vs. Private Subnets and NAT](cloud/2026-12-17-vpc-subnets-cidr-nat.md)
+
 ## 2026-12-16
 - AI: [Tokenization and Byte-Pair Encoding (BPE) in LLMs](ai/2026-12-16-tokenization-and-bpe.md)
 - MLOps: [Training–Serving Skew and How to Prevent It](mlops/2026-12-16-training-serving-skew.md)
