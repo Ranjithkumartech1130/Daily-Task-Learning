@@ -1,5 +1,13 @@
 # Learning Log
 
+## 2026-12-18
+- Machine Learning: [L1 vs. L2 Regularization (Lasso and Ridge)](machine-learning/2026-12-18-l1-vs-l2-regularization.md)
+- MLOps: [Reproducible ML Training Runs](mlops/2026-12-18-reproducible-training-runs.md)
+- Data Engineering: [Partitioning Parquet Data and Partition Pruning](data-engineering/2026-12-18-parquet-partitioning-and-pruning.md)
+- DevOps: [Safer Bash Scripts: `set -euo pipefail` and `trap`](devops/2026-12-18-bash-strict-mode-and-traps.md)
+- Web Development: [Debounce and Throttle in JavaScript](web-development/2026-12-18-debounce-and-throttle.md)
+- Digital Marketing: [Cohort Retention Analysis](digital-marketing/2026-12-18-cohort-retention-analysis.md)
+
 ## 2026-12-17
 - AI: [Chunking Strategies for RAG](ai/2026-12-17-chunking-strategies-for-rag.md)
 - Machine Learning: [Feature Scaling: Standardization vs. Min-Max Normalization](machine-learning/2026-12-17-feature-scaling.md)
