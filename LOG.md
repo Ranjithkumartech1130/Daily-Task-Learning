@@ -1,5 +1,13 @@
 # Learning Log
 
+## 2026-12-19
+- Python: [Python Dataclasses: Less Boilerplate for Data-Holding Classes](python/2026-12-19-dataclasses.md)
+- AI: [LLM Tool Calling (Function Calling) and the Agent Loop](ai/2026-12-19-llm-tool-calling.md)
+- Data Engineering: [Data Quality Checks in Pipelines](data-engineering/2026-12-19-data-quality-checks.md)
+- Cybersecurity: [Cross-Site Scripting (XSS) and Content Security Policy (CSP)](cybersecurity/2026-12-19-xss-and-content-security-policy.md)
+- System Design: [Database Read Replicas and Replication Lag](system-design/2026-12-19-read-replicas-and-replication-lag.md)
+- Cloud: [Load Balancers: Layer 4 vs. Layer 7](cloud/2026-12-19-load-balancers-l4-vs-l7.md)
+
 ## 2026-12-18
 - Machine Learning: [L1 vs. L2 Regularization (Lasso and Ridge)](machine-learning/2026-12-18-l1-vs-l2-regularization.md)
 - MLOps: [Reproducible ML Training Runs](mlops/2026-12-18-reproducible-training-runs.md)
