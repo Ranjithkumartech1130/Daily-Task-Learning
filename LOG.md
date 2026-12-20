@@ -1,5 +1,13 @@
 # Learning Log
 
+## 2026-12-20
+- DevOps: [Kubernetes Resource Requests and Limits](devops/2026-12-20-kubernetes-requests-and-limits.md)
+- MLOps: [Batch vs. Online Inference](mlops/2026-12-20-batch-vs-online-inference.md)
+- Machine Learning: [Handling Class Imbalance: Class Weights, Resampling and Threshold Tuning](machine-learning/2026-12-20-handling-class-imbalance.md)
+- Web Development: [The JavaScript Event Loop: Call Stack, Microtasks and Macrotasks](web-development/2026-12-20-javascript-event-loop.md)
+- Digital Marketing: [Email Deliverability Basics: SPF, DKIM and DMARC](digital-marketing/2026-12-20-email-deliverability-spf-dkim-dmarc.md)
+- Python: [asyncio Basics: async/await, gather, Timeouts and Semaphores](python/2026-12-20-asyncio-basics.md)
+
 ## 2026-12-19
 - Python: [Python Dataclasses: Less Boilerplate for Data-Holding Classes](python/2026-12-19-dataclasses.md)
 - AI: [LLM Tool Calling (Function Calling) and the Agent Loop](ai/2026-12-19-llm-tool-calling.md)
