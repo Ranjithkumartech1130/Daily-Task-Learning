@@ -1,5 +1,13 @@
 # Learning Log
 
+## 2026-12-21
+- AI: [Hybrid Search for RAG: BM25 + Vectors with Reciprocal Rank Fusion](ai/2026-12-21-hybrid-search-and-reciprocal-rank-fusion.md)
+- Cloud: [S3 Lifecycle Rules and Storage Classes](cloud/2026-12-21-s3-lifecycle-rules-and-storage-classes.md)
+- Cybersecurity: [CSRF (Cross-Site Request Forgery) and SameSite Cookies](cybersecurity/2026-12-21-csrf-and-samesite-cookies.md)
+- System Design: [The Circuit Breaker Pattern](system-design/2026-12-21-circuit-breaker-pattern.md)
+- Data Engineering: [Star Schema: Fact and Dimension Tables](data-engineering/2026-12-21-star-schema-facts-and-dimensions.md)
+- DevOps: [Git Merge vs. Rebase](devops/2026-12-21-git-merge-vs-rebase.md)
+
 ## 2026-12-20
 - DevOps: [Kubernetes Resource Requests and Limits](devops/2026-12-20-kubernetes-requests-and-limits.md)
 - MLOps: [Batch vs. Online Inference](mlops/2026-12-20-batch-vs-online-inference.md)
