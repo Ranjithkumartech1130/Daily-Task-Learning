@@ -1,5 +1,13 @@
 # Learning Log
 
+## 2026-12-22
+- Machine Learning: [ROC Curve and AUC: Judging a Classifier Across All Thresholds](machine-learning/2026-12-22-roc-curve-and-auc.md)
+- AI: [Structured Output from LLMs: JSON Schemas and Pydantic Validation](ai/2026-12-22-structured-output-with-pydantic.md)
+- MLOps: [Model Registry and Aliases with MLflow](mlops/2026-12-22-mlflow-model-registry-aliases.md)
+- Web Development: [API Pagination: Offset vs. Cursor (Keyset)](web-development/2026-12-22-cursor-vs-offset-pagination.md)
+- Digital Marketing: [On-Page SEO Basics: Title Tags, Meta Descriptions and Canonical URLs](digital-marketing/2026-12-22-title-tags-meta-descriptions-canonical.md)
+- Python: [Memoization with functools.lru_cache and functools.cache](python/2026-12-22-lru-cache-and-memoization.md)
+
 ## 2026-12-21
 - AI: [Hybrid Search for RAG: BM25 + Vectors with Reciprocal Rank Fusion](ai/2026-12-21-hybrid-search-and-reciprocal-rank-fusion.md)
 - Cloud: [S3 Lifecycle Rules and Storage Classes](cloud/2026-12-21-s3-lifecycle-rules-and-storage-classes.md)
