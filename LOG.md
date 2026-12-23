@@ -1,5 +1,13 @@
 # Learning Log
 
+## 2026-12-23
+- Machine Learning: [How Decision Trees Choose Splits: Gini Impurity and Entropy](machine-learning/2026-12-23-decision-tree-splits-gini-entropy.md)
+- DevOps: [Kubernetes Rolling Updates and Rollbacks](devops/2026-12-23-kubernetes-rolling-updates-and-rollbacks.md)
+- Cloud: [Auto Scaling with Target Tracking Policies](cloud/2026-12-23-auto-scaling-target-tracking.md)
+- Cybersecurity: [OAuth 2.0 Authorization Code Flow with PKCE](cybersecurity/2026-12-23-oauth-authorization-code-with-pkce.md)
+- Data Engineering: [SQL Indexes and Reading Query Plans](data-engineering/2026-12-23-sql-indexes-and-query-plans.md)
+- System Design: [Message Queues, At-Least-Once Delivery and Dead-Letter Queues](system-design/2026-12-23-message-queues-and-dead-letter-queues.md)
+
 ## 2026-12-22
 - Machine Learning: [ROC Curve and AUC: Judging a Classifier Across All Thresholds](machine-learning/2026-12-22-roc-curve-and-auc.md)
 - AI: [Structured Output from LLMs: JSON Schemas and Pydantic Validation](ai/2026-12-22-structured-output-with-pydantic.md)
