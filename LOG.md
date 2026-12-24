@@ -1,5 +1,13 @@
 # Learning Log
 
+## 2026-12-24
+- AI: [Evaluating RAG Retrieval: Recall@k and MRR](ai/2026-12-24-evaluating-rag-retrieval-recall-mrr.md)
+- MLOps: [Feature Stores and Point-in-Time Correct Joins](mlops/2026-12-24-feature-stores-point-in-time-joins.md)
+- Web Development: [Responsive Images: srcset, sizes and Lazy Loading](web-development/2026-12-24-responsive-images-srcset-lazy-loading.md)
+- Digital Marketing: [Marketing Attribution Models: Who Gets Credit for a Sale?](digital-marketing/2026-12-24-marketing-attribution-models.md)
+- Python: [The collections Module: Counter, defaultdict and deque](python/2026-12-24-collections-counter-defaultdict-deque.md)
+- Machine Learning: [Gradient Descent and Choosing the Learning Rate](machine-learning/2026-12-24-gradient-descent-and-learning-rate.md)
+
 ## 2026-12-23
 - Machine Learning: [How Decision Trees Choose Splits: Gini Impurity and Entropy](machine-learning/2026-12-23-decision-tree-splits-gini-entropy.md)
 - DevOps: [Kubernetes Rolling Updates and Rollbacks](devops/2026-12-23-kubernetes-rolling-updates-and-rollbacks.md)
