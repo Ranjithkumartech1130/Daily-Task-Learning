@@ -1,5 +1,13 @@
 # Learning Log
 
+## 2026-12-25
+- AI: [Reranking Search Results with Cross-Encoders](ai/2026-12-25-reranking-with-cross-encoders.md)
+- DevOps: [Kubernetes ConfigMaps and Secrets](devops/2026-12-25-kubernetes-configmaps-and-secrets.md)
+- Cloud: [DNS Records and TTL: A, AAAA, CNAME, MX, TXT and Alias](cloud/2026-12-25-dns-records-and-ttl.md)
+- Cybersecurity: [TLS Handshake and Certificate Chains](cybersecurity/2026-12-25-tls-handshake-and-certificate-chains.md)
+- Data Engineering: [SQL CTEs and Recursive Queries](data-engineering/2026-12-25-sql-ctes-and-recursive-queries.md)
+- System Design: [Database Sharding and Choosing a Shard Key](system-design/2026-12-25-database-sharding-and-shard-keys.md)
+
 ## 2026-12-24
 - AI: [Evaluating RAG Retrieval: Recall@k and MRR](ai/2026-12-24-evaluating-rag-retrieval-recall-mrr.md)
 - MLOps: [Feature Stores and Point-in-Time Correct Joins](mlops/2026-12-24-feature-stores-point-in-time-joins.md)
