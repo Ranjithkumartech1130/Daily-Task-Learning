@@ -48,3 +48,18 @@ for degree in [1, 4, 15]:
 
 ## Takeaway
 Always compare training and validation error before tuning anything. The gap tells you which direction to move.
+
+## Practice questions
+1. Training accuracy is 99% and validation accuracy is 71%. Bias or variance problem, and what are two things to try?
+2. Both training and validation error are high and close together. Will collecting more data help?
+3. Why does a random forest usually have lower variance than a single deep decision tree?
+4. You raise the L2 regularisation strength a lot. What happens to bias and variance?
+
+<details>
+<summary>Answers</summary>
+
+1. High **variance** (overfitting): the gap is large. Try more training data, stronger regularisation, a simpler model, or early stopping.
+2. Usually **no**. That pattern is high bias: the model is too simple to fit even the training data. Add features, use a more flexible model or reduce regularisation first.
+3. It averages many trees trained on different bootstrap samples (and random feature subsets). Their individual errors partly cancel out, so predictions change less from one training set to another.
+4. Variance goes **down** (weights are pushed toward zero, so the model is less flexible) and bias goes **up**. Too much and the model underfits.
+</details>
