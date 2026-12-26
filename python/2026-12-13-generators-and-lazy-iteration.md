@@ -68,3 +68,16 @@ a lazy iterator, so the whole pipeline reads one line at a time.
 Reach for a generator whenever you loop over a large or unbounded source once.
 Chain small generators into a pipeline and only the item currently being handled
 lives in memory.
+
+## Common mistakes
+- **Iterating a generator twice.** The second pass is silently empty:
+  ```python
+  squares = (n * n for n in range(5))
+  print(sum(squares))   # 30
+  print(sum(squares))   # 0  <- already used up
+  ```
+  Recreate the generator, or build a `list` if you really need several passes.
+- **Using `in` on a generator and then reusing it.** `5 in nums` consumes items up to and including the match, so a following `list(nums)` only returns what was left (`[6, 7, 8, 9]` for `range(10)`).
+- **Calling `len()` or indexing.** `len(gen)` and `gen[0]` raise `TypeError`. Use `sum(1 for _ in gen)` to count (which consumes it) or `next(gen)` for the first item.
+- **Returning a generator from inside a closed `with` block.** If a function opens a file, builds a generator expression over it and returns it, the file is closed before anyone iterates, giving `ValueError: I/O operation on closed file`. Put the `with` *inside* a generator function that `yield`s, so the file stays open while values are consumed.
+- **Forgetting the generator never ran.** Calling `process(items)` on a generator function does nothing until something iterates it. If the work has side effects (writing to a database), the writes never happen unless you loop over the result.
