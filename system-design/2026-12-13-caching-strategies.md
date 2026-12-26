@@ -73,3 +73,10 @@ Raise `capacity` to 3 and DB hits drop to 3: the hit rate depends heavily on cac
 ## Takeaway
 Start with cache-aside plus a TTL, delete the key on writes, and measure the hit
 rate. Only move to write-through or write-back when the workload clearly needs it.
+
+## Common mistakes
+- **Cache stampede.** A popular key expires and hundreds of requests miss at once, all hitting the database together. Fix with a lock so only one request rebuilds the value, serve slightly stale data while refreshing, or add random jitter to TTLs so keys don't expire together.
+- **Updating the cache before the database.** If the DB write then fails, the cache holds data that never existed. Write to the database first, then delete the cache key.
+- **Not caching "not found".** Requests for IDs that don't exist always miss and always reach the database, which attackers can exploit. Cache a short-lived "missing" marker.
+- **No TTL at all.** If any invalidation path is forgotten, stale data lives forever. A TTL is a safety net even when you also invalidate on writes.
+- **Caching per-user data under a shared key.** A key like `profile_page` instead of `profile_page:{user_id}` can show one user's data to another, which is a privacy bug, not just a stale-data bug.
