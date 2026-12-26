@@ -52,3 +52,10 @@ ENTRYPOINT ["/app"]
 
 ## Takeaway
 Build fat, ship thin. The final image should contain only what the app needs to run.
+
+## Common mistakes
+- **Copying the whole build stage.** `COPY --from=build /app /app` drags source code, dev dependencies and caches into the final image, cancelling the benefit. Copy only the built output and runtime dependencies.
+- **Using `ARG`/`ENV` for secrets in the build stage and assuming they disappear.** Values passed as build args can still show up in image history or metadata. Use BuildKit secret mounts (`RUN --mount=type=secret,id=npmrc ...`) for tokens.
+- **Mismatched base images.** Building native modules or a binary on a glibc image (e.g. `node:22`) and running it on `alpine` (musl) can fail at runtime with confusing "not found" errors. Use the same libc family in both stages, or build static binaries.
+- **Copying source before dependency manifests.** Any code change then invalidates the `npm ci` / `pip install` layer, so every build reinstalls everything.
+- **Forgetting the final stage still needs runtime files.** CA certificates, timezone data or config files present in the build image may be missing in `distroless`/`scratch`, causing TLS or time errors. Copy them explicitly or pick a base that includes them.
