@@ -1,5 +1,18 @@
 # Learning Log
 
+## 2026-12-26
+- Web Development: [Promise.all, allSettled, race and any](web-development/2026-12-26-promise-all-allsettled-race-any.md)
+- Machine Learning: [Logistic Regression, the Sigmoid and Log Loss](machine-learning/2026-12-26-logistic-regression-and-log-loss.md)
+- Digital Marketing: [Search Intent and Keyword Mapping](digital-marketing/2026-12-26-search-intent-and-keyword-mapping.md)
+- MLOps: [Serving an ML Model as an API with FastAPI](mlops/2026-12-26-serving-models-with-fastapi.md)
+- Python: [Working with Files Using pathlib](python/2026-12-26-pathlib-file-paths.md)
+- AI: [Few-Shot Prompting: Choosing and Ordering Examples](ai/2026-12-26-few-shot-prompting.md)
+- System Design: [Idempotency Keys: Making Retries Safe in APIs](system-design/2026-12-26-idempotency-keys-for-apis.md)
+- Cybersecurity: [SSRF: Server-Side Request Forgery](cybersecurity/2026-12-26-ssrf-server-side-request-forgery.md)
+- DevOps: [Running an App as a systemd Service](devops/2026-12-26-systemd-service-units.md)
+- Data Engineering: [Semi-Joins and Anti-Joins: EXISTS, NOT EXISTS and the NOT IN Trap](data-engineering/2026-12-26-semi-joins-and-anti-joins.md)
+- Cloud: [Block, File and Object Storage: Which One When?](cloud/2026-12-26-block-file-object-storage.md)
+
 ## 2026-12-25
 - AI: [Reranking Search Results with Cross-Encoders](ai/2026-12-25-reranking-with-cross-encoders.md)
 - DevOps: [Kubernetes ConfigMaps and Secrets](devops/2026-12-25-kubernetes-configmaps-and-secrets.md)
