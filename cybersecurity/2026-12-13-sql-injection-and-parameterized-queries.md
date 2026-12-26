@@ -57,3 +57,18 @@ SQLAlchemy `text()`), but the rule is the same: never build SQL with `+`, `%` or
 ## Takeaway
 If user input ever touches SQL, it goes in as a bound parameter. That single habit
 removes the whole class of SQL injection bugs.
+
+## Practice questions
+1. A developer escapes single quotes by doubling them before building the SQL string. Is that a safe alternative to parameters?
+2. Can you pass a column name for `ORDER BY` as a `?` placeholder?
+3. An endpoint uses `WHERE id = {user_id}` with no quotes, and the input is meant to be a number. Is it still injectable?
+4. The app uses an ORM everywhere. Can SQL injection still happen?
+
+<details>
+<summary>Answers</summary>
+
+1. **No.** Hand-written escaping misses edge cases (different quote characters, encodings, database-specific syntax). Bound parameters keep values out of the query structure entirely.
+2. **No.** Placeholders bind *values*, not identifiers. Map the user's choice to a fixed allow-list, e.g. `{"name": "name", "date": "created_at"}[sort]`, and reject anything else.
+3. **Yes**, and more easily, because no quote is needed: `1 OR 1=1` returns every row. Convert to `int` first, and still use a parameter.
+4. **Yes**, wherever raw SQL is used (`raw()`, `text()`, string-built filters). ORMs only protect the queries they build themselves.
+</details>
