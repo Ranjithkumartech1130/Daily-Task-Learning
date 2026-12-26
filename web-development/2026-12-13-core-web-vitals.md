@@ -45,3 +45,18 @@ Lighthouse / Chrome DevTools (lab data), PageSpeed Insights and Search Console (
 
 ## Takeaway
 Lab scores help you debug, but field data from real users is what counts. Measure both.
+
+## Practice questions
+1. Lighthouse gives your page a perfect score, but Search Console reports poor LCP. Who is right?
+2. Your hero image has `loading="lazy"`. Which metric does this hurt and why?
+3. A cookie banner slides in and pushes the page content down after load. Which metric suffers, and how do you fix it?
+4. Clicking "Add to cart" freezes the page for 400 ms while a large JSON object is processed. Which metric is affected, and what are two fixes?
+
+<details>
+<summary>Answers</summary>
+
+1. Both measure different things. Lighthouse is **lab** data from one simulated device; Search Console uses **field** data from real users (75th percentile). Real users on slower phones and networks are what count, so treat the field data as the target.
+2. **LCP.** The browser delays fetching lazy images until layout shows they're in view, so the largest element starts loading late. Remove lazy loading from the LCP image and add `fetchpriority="high"`.
+3. **CLS.** Reserve the space up front (fixed-height container) or show the banner as an overlay that doesn't move existing content.
+4. **INP.** Split the work into smaller chunks and yield to the main thread between them, or move the processing to a Web Worker; show visual feedback immediately before the heavy work.
+</details>
