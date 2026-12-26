@@ -67,3 +67,36 @@ SELECT * FROM ranked WHERE rn = 1;
 ## Takeaway
 If a question sounds like "per group, compared with neighbours, in order", it is a
 window function. Learn `ROW_NUMBER`, `LAG` and running `SUM` first; they cover most real cases.
+
+## Further example: top-N per group with share of total
+"Top 2 products by revenue in each category, and what percentage of the category each one makes up":
+```python
+import sqlite3
+db = sqlite3.connect(":memory:")
+db.executescript("""
+CREATE TABLE product_sales (category TEXT, product TEXT, revenue INT);
+INSERT INTO product_sales VALUES
+ ('books','sql guide',900), ('books','python basics',1200), ('books','ml intro',1200),
+ ('books','git pocket',300), ('gadgets','usb hub',700), ('gadgets','webcam',1500),
+ ('gadgets','headset',1100);
+""")
+query = """
+WITH ranked AS (
+  SELECT category, product, revenue,
+         DENSE_RANK() OVER (PARTITION BY category ORDER BY revenue DESC) AS rnk,
+         ROUND(100.0 * revenue / SUM(revenue) OVER (PARTITION BY category), 1) AS pct_of_category
+  FROM product_sales
+)
+SELECT * FROM ranked WHERE rnk <= 2 ORDER BY category, rnk, product;
+"""
+for row in db.execute(query):
+    print(row)
+# ('books', 'ml intro', 1200, 1, 33.3)
+# ('books', 'python basics', 1200, 1, 33.3)
+# ('books', 'sql guide', 900, 2, 25.0)
+# ('gadgets', 'webcam', 1500, 1, 45.5)
+# ('gadgets', 'headset', 1100, 2, 33.3)
+```
+Two things to notice:
+- `SUM(revenue) OVER (PARTITION BY category)` with no `ORDER BY` gives the **whole category total** on every row, which makes "share of total" a one-liner.
+- The two books tied at 1200 both get rank 1 with `DENSE_RANK`, so "top 2 ranks" returns three books. Use `ROW_NUMBER()` instead if you need exactly two rows per group (and add a tie-breaker column to `ORDER BY` so the result is deterministic).
