@@ -45,5 +45,30 @@ prompt = f"Answer using only this context:\n{context}\n\nQ: How are containers p
   (BM25 + vectors) and a **re-ranker** usually help.
 - No evaluation set. Keep 20–50 real questions with known answers and measure.
 
+## Practice questions
+1. Your company's leave policy changed last week. Why is RAG a better fit than
+   fine-tuning for keeping the HR chatbot correct?
+2. In the example, why are the embeddings created with `normalize_embeddings=True`
+   before using `doc_vecs @ q`?
+3. Users search for error code `E1042` and the bot returns unrelated chunks. What is the
+   likely cause, and what would you add?
+4. The bot answers confidently but wrongly, and the right chunk was in the top-k. Is
+   this a retrieval problem or a generation problem, and what would you try?
+
+<details>
+<summary>Answers</summary>
+
+1. With RAG you only re-index the updated document and answers change right away.
+   Fine-tuning would need a new training run for every policy change and still can't
+   point to the source it used.
+2. For unit-length vectors the dot product equals cosine similarity, so one fast matrix
+   multiply scores every chunk.
+3. Dense embeddings capture meaning, not exact tokens, so rare IDs and codes are often
+   missed. Add keyword search (BM25) as hybrid search, and possibly a re-ranker.
+4. Generation: retrieval found the right text. Put the best chunks first, cut noisy
+   chunks, tell the model to answer only from the context and to cite the chunk, and
+   say "I don't know" when the context doesn't contain the answer.
+</details>
+
 ## Takeaway
 RAG = search engine + LLM. Most quality gains come from better retrieval, not a bigger model.
