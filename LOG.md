@@ -1,5 +1,12 @@
 # Learning Log
 
+## 2026-12-27
+- MLOps: [Versioning Data and Pipelines with DVC](mlops/2026-12-27-data-versioning-with-dvc.md)
+- Python: [Exceptions in Python: try/except/else/finally and Custom Errors](python/2026-12-27-exceptions-and-custom-errors.md)
+- Cybersecurity: [IDOR: Insecure Direct Object References and Broken Access Control](cybersecurity/2026-12-27-idor-broken-access-control.md)
+- Web Development: [Cancelling fetch Requests: AbortController and Timeouts](web-development/2026-12-27-abortcontroller-fetch-timeouts.md)
+- Digital Marketing: [RFM Analysis: Segmenting Customers by Recency, Frequency and Monetary Value](digital-marketing/2026-12-27-rfm-customer-segmentation.md)
+
 ## 2026-12-26
 - Web Development: [Promise.all, allSettled, race and any](web-development/2026-12-26-promise-all-allsettled-race-any.md)
 - Machine Learning: [Logistic Regression, the Sigmoid and Log Loss](machine-learning/2026-12-26-logistic-regression-and-log-loss.md)
