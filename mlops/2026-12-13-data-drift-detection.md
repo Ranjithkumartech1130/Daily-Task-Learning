@@ -46,3 +46,18 @@ Open-source tools such as Evidently and NannyML ship these checks as ready-made 
 
 ## Takeaway
 Drift is not automatically a reason to retrain. Often it's a broken pipeline. Investigate before you retrain.
+
+## Common mistakes
+- **Alerting on every feature.** With 200 features, some will "drift" by chance every
+  day and people start ignoring alerts. Focus on the most important features and on
+  prediction drift, and require drift to persist before paging anyone.
+- **Trusting p-values on huge samples.** With 100,000 rows a KS or chi-square test flags
+  tiny, harmless differences as significant. Look at effect size (PSI, distance between
+  distributions) alongside the p-value.
+- **Using a stale or wrong reference.** Comparing against data from three years ago, or
+  against a sample that already contains the drift, makes the numbers meaningless. Use the
+  training set (or a known-good recent window) and record which one you chose.
+- **Binning differently each run.** PSI depends on the bins. Compute bin edges once on the
+  reference data and reuse them, as the example above does with quantiles.
+- **Retraining automatically on any drift.** If the cause is a broken upstream pipeline
+  (units changed, a column filled with defaults), retraining teaches the model the bug.
