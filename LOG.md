@@ -1,5 +1,15 @@
 # Learning Log
 
+## 2026-12-28
+- System Design: [Optimistic vs. Pessimistic Locking](system-design/2026-12-28-optimistic-vs-pessimistic-locking.md)
+- DevOps: [Nginx as a Reverse Proxy](devops/2026-12-28-nginx-reverse-proxy-basics.md)
+- Machine Learning: [K-Means Clustering and Choosing k (Elbow and Silhouette)](machine-learning/2026-12-28-k-means-clustering-choosing-k.md)
+- Web Development: [Choosing HTTP Status Codes for REST APIs](web-development/2026-12-28-http-status-codes-for-apis.md)
+- Data Engineering: [NULLs in SQL: Three-Valued Logic, COALESCE and NULLIF](data-engineering/2026-12-28-sql-nulls-coalesce-nullif.md)
+- AI: [Prompt Injection: What It Is and How to Limit the Damage](ai/2026-12-28-prompt-injection-and-defences.md)
+- Digital Marketing: [Topic Clusters and Pillar Pages for Content SEO](digital-marketing/2026-12-28-topic-clusters-and-pillar-pages.md)
+- Cloud: [Security Groups vs. Network ACLs (AWS VPC Firewalls)](cloud/2026-12-28-security-groups-vs-network-acls.md)
+
 ## 2026-12-27
 - MLOps: [Versioning Data and Pipelines with DVC](mlops/2026-12-27-data-versioning-with-dvc.md)
 - Python: [Exceptions in Python: try/except/else/finally and Custom Errors](python/2026-12-27-exceptions-and-custom-errors.md)
