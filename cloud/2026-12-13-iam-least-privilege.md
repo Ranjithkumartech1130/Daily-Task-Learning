@@ -63,3 +63,18 @@ policy language version, not a date you change.)
 ## Takeaway
 Ask "what is the smallest set of actions on the smallest set of resources this
 needs?" for every identity. Narrow permissions turn a breach into an incident instead of a disaster.
+
+## Common mistakes
+- **Fixing "Access Denied" by adding `*`.** It makes the error go away and the risk
+  permanent. Read the denied action and resource in the error (or CloudTrail) and add
+  exactly that.
+- **Mixing up bucket and object ARNs.** `s3:ListBucket` needs `arn:aws:s3:::bucket`,
+  while `s3:GetObject`/`PutObject` need `arn:aws:s3:::bucket/*`. Using only one form gives
+  confusing partial failures.
+- **Committing access keys to Git.** Even in a private repo, keys get copied and leaked.
+  Use roles, OIDC for CI, or a secrets manager, and rotate any key that was ever committed.
+- **Forgetting that `iam:PassRole` is powerful.** Letting a user pass any role to EC2 or
+  Lambda means they can run code with that role's permissions. Restrict `PassRole` to
+  specific role ARNs.
+- **Never cleaning up.** Old users, unused roles and keys nobody remembers are easy
+  targets. Review last-used information and remove what isn't used.
