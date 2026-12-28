@@ -60,3 +60,33 @@ misses 2 of the 5 real positives.
 Never report accuracy alone on imbalanced data. Decide whether a missed positive
 or a false alarm is worse, tune the threshold for that, and report precision,
 recall and F1 together with the confusion matrix.
+
+## Further example: moving the threshold
+Most classifiers output a score, and "positive" just means score ≥ threshold. Sweeping
+the threshold on the same predictions shows the precision–recall trade-off directly:
+```python
+import numpy as np
+from sklearn.metrics import precision_score, recall_score, f1_score
+
+y_true = np.array([1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0])
+scores = np.array([0.95, 0.85, 0.70, 0.45, 0.30, 0.80, 0.55, 0.40, 0.25, 0.20, 0.10, 0.05])
+
+for t in [0.9, 0.6, 0.35, 0.2]:
+    y_pred = (scores >= t).astype(int)
+    p = precision_score(y_true, y_pred, zero_division=0)
+    r = recall_score(y_true, y_pred)
+    f = f1_score(y_true, y_pred)
+    print(f"threshold={t:.2f}  flagged={y_pred.sum():2}  precision={p:.2f}  recall={r:.2f}  f1={f:.2f}")
+```
+Output:
+```
+threshold=0.90  flagged= 1  precision=1.00  recall=0.20  f1=0.33
+threshold=0.60  flagged= 4  precision=0.75  recall=0.60  f1=0.67
+threshold=0.35  flagged= 7  precision=0.57  recall=0.80  f1=0.67
+threshold=0.20  flagged=10  precision=0.50  recall=1.00  f1=0.67
+```
+Three thresholds give the **same F1** but behave very differently: 0.60 flags 4 cases
+with few false alarms, 0.20 catches every positive but flags 10, so 2.5x the review work. F1
+can't choose between them; the cost of a missed case vs. a false alarm can. Pick the
+threshold on a validation set (`precision_recall_curve` gives every possible one), never
+on the test set.
