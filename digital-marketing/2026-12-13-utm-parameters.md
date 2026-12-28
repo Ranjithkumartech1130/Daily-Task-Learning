@@ -43,3 +43,26 @@ print(utm("https://example.com/course", "linkedin", "social", "dec_launch", "car
 
 ## Takeaway
 If a link goes out in a campaign, tag it. Untagged traffic gets lumped under "direct" and you can't tell what worked.
+
+## Practice questions
+1. Your GA4 report shows `Instagram`, `instagram` and `IG` as three separate sources.
+   What went wrong and how do you stop it happening again?
+2. A designer adds `?utm_source=homepage_banner` to a button that links to another page
+   on your own site. Why is this a problem?
+3. You run two versions of the same Facebook ad (video and image) in one campaign. Which
+   UTM parameter tells them apart?
+4. You sent a newsletter with `utm_medium=newsletter` and the visits show up as
+   "Unassigned" in GA4. What is a likely fix?
+
+<details>
+<summary>Answers</summary>
+
+1. UTM values are case-sensitive and nobody agreed on names. Lowercase everything, keep
+   a shared naming sheet, and generate links with a template or script instead of by hand.
+2. It is an internal link. Clicking it starts a new session credited to "homepage_banner",
+   so the visitor's real source (Google, email, an ad) is lost.
+3. `utm_content`, e.g. `utm_content=video` and `utm_content=image`, with the same
+   `utm_source`, `utm_medium` and `utm_campaign`.
+4. GA4's default channel grouping expects standard medium values. Use `utm_medium=email`
+   (and put `newsletter` in `utm_source` or `utm_campaign`) so it lands in the Email channel.
+</details>
