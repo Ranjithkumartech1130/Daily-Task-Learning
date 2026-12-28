@@ -69,3 +69,44 @@ calls, so validate structured output instead of assuming it.
 ## Takeaway
 Temperature reshapes the whole distribution; top-p cuts off its tail. Pick one knob,
 start from the default, and lower it when you need consistency.
+
+## Further example: why top-p adapts and top-k doesn't
+Top-k always keeps exactly k tokens. Top-p keeps however many tokens are needed to
+reach probability p, so it keeps **few** tokens when the model is sure and **many** when
+it is unsure. This script compares them on two next-token distributions:
+```python
+import numpy as np
+
+tokens = ["the", "a", "my", "this", "our", "that", "zebra"]
+
+def softmax(x):
+    e = np.exp(x - x.max())
+    return e / e.sum()
+
+def top_k_keep(probs, k):
+    return set(np.argsort(probs)[::-1][:k])
+
+def top_p_keep(probs, p):
+    order = np.argsort(probs)[::-1]
+    cum = np.cumsum(probs[order])
+    return set(order[: np.searchsorted(cum, p) + 1])
+
+confident = softmax(np.array([6.0, 2.0, 1.5, 1.0, 0.8, 0.5, -2.0]))
+uncertain = softmax(np.array([1.2, 1.1, 1.0, 1.0, 0.9, 0.9, -2.0]))
+
+for name, probs in [("confident", confident), ("uncertain", uncertain)]:
+    k3 = [tokens[i] for i in sorted(top_k_keep(probs, 3))]
+    p9 = [tokens[i] for i in sorted(top_p_keep(probs, 0.9))]
+    print(f"{name:9} top-k=3 keeps {len(k3)}: {k3}")
+    print(f"{'':9} top-p=0.9 keeps {len(p9)}: {p9}")
+```
+Output:
+```
+confident top-k=3 keeps 3: ['the', 'a', 'my']
+          top-p=0.9 keeps 1: ['the']
+uncertain top-k=3 keeps 3: ['the', 'a', 'my']
+          top-p=0.9 keeps 6: ['the', 'a', 'my', 'this', 'our', 'that']
+```
+When the model is confident, top-k=3 still lets two unlikely tokens through; when it is
+unsure, top-k=3 throws away three perfectly reasonable options. Top-p adapts to both cases.
+In both cases the nonsense token "zebra" is cut.
