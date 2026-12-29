@@ -1,5 +1,12 @@
 # Learning Log
 
+## 2026-12-29
+- Cybersecurity: [Path Traversal: Keeping File Access Inside Its Folder](cybersecurity/2026-12-29-path-traversal.md)
+- MLOps: [Monitoring Model Quality When Labels Arrive Late](mlops/2026-12-29-monitoring-with-delayed-labels.md)
+- Python: [itertools Essentials: groupby, chain, islice, accumulate and pairwise](python/2026-12-29-itertools-groupby-chain-islice.md)
+- Cloud: [Regions and Availability Zones: Designing for High Availability](cloud/2026-12-29-regions-and-availability-zones.md)
+- System Design: [Bloom Filters: Fast "Definitely Not Here" Checks](system-design/2026-12-29-bloom-filters.md)
+
 ## 2026-12-28
 - System Design: [Optimistic vs. Pessimistic Locking](system-design/2026-12-28-optimistic-vs-pessimistic-locking.md)
 - DevOps: [Nginx as a Reverse Proxy](devops/2026-12-28-nginx-reverse-proxy-basics.md)
