@@ -64,3 +64,43 @@ store the document vectors in a vector database, and run the same ranking there.
 Embeddings turn meaning into geometry. Embed everything with one model, compare
 with cosine similarity (or dot product on normalised vectors), and take the
 top-scoring chunks as the most relevant results.
+
+## Further example: normalise once, then search with one matrix multiply
+With NumPy you can normalise every vector to length 1 up front. After that, the cosine
+scores for many queries against many documents are a single matrix product. The
+second part shows why skipping normalisation with a plain dot product goes wrong.
+```python
+import numpy as np
+
+docs = ["Reset your password from the login page",
+        "Refunds are issued to the original card",
+        "Orders ship within 2 business days",
+        "Welcome! Glad to have you here"]
+D = np.array([[0.9, 0.1, 0.0, 0.1],
+              [0.1, 0.9, 0.1, 0.0],
+              [0.0, 0.2, 0.9, 0.0],
+              [0.1, 0.0, 0.0, 0.9]])
+queries = np.array([[0.8, 0.2, 0.0, 0.2],     # "I can't log into my account"
+                    [0.0, 0.7, 0.3, 0.0]])    # "Where is my money back?"
+
+def normalise(m):
+    return m / np.linalg.norm(m, axis=1, keepdims=True)
+
+Dn, Qn = normalise(D), normalise(queries)
+scores = Qn @ Dn.T                     # (2 queries x 4 docs) cosine scores in one step
+top2 = np.argsort(-scores, axis=1)[:, :2]
+
+for qi, row in enumerate(top2):
+    print(f"query {qi}:", [(docs[j][:22], round(float(scores[qi, j]), 3)) for j in row])
+# query 0: [('Reset your password fr', 0.983), ('Welcome! Glad to have ', 0.338)]
+# query 1: [('Refunds are issued to ', 0.951), ('Orders ship within 2 b', 0.584)]
+
+# the trap: raw dot product on unnormalised vectors favours long vectors
+long_doc = np.array([3.0, 3.0, 3.0, 3.0])   # vague text, large magnitude
+print(round(float(queries[0] @ long_doc), 3), "vs", round(float(queries[0] @ D[0]), 3))
+# 3.6 vs 0.76    -> the vague vector "wins" on raw dot product
+print(round(float(Qn[0] @ normalise(long_doc[None])[0]), 3), "vs", round(float(scores[0, 0]), 3))
+# 0.707 vs 0.983 -> after normalising, the password document correctly wins
+```
+Normalise when you store document vectors and when you embed each query; then dot
+product and cosine similarity give the same ranking, and the fast path is safe.
