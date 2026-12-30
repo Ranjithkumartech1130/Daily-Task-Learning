@@ -62,3 +62,19 @@ your framework's built-in password hasher (Django, Spring Security, ASP.NET Iden
 Salt every password, use a slow algorithm (Argon2id first choice), store the
 parameters with the hash so you can upgrade, and never roll your own crypto beyond
 learning exercises.
+
+## Common mistakes
+- **Using a fast hash "with a salt".** `sha256(salt + password)` still allows billions
+  of guesses per second on a GPU. The salt stops rainbow tables, not brute force; you
+  also need a slow algorithm such as Argon2id, scrypt or bcrypt.
+- **One salt for every user.** A global salt is really a pepper stored in the wrong
+  place: identical passwords still produce identical hashes, so attackers crack them
+  all at once. Generate a new random salt per password.
+- **Comparing hashes with `==`.** Ordinary comparison can return early on the first
+  different byte. Use `hmac.compare_digest` (or the library's `verify` function).
+- **Forgetting bcrypt's 72-byte limit.** Many bcrypt implementations silently cut
+  long passphrases off at 72 bytes, so two passwords that share the first 72 bytes
+  match. Prefer Argon2id for new systems, or check the length before hashing.
+- **Logging or emailing the plain password.** Request logs, error trackers and "welcome,
+  here is your password" emails leak it no matter how well the database is protected.
+  Strip password fields from logs and send reset links instead.
