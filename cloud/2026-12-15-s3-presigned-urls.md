@@ -62,3 +62,27 @@ The CLI also has a quick download version: `aws s3 presign s3://my-app-uploads/r
 Presigned URLs give time-limited access to a single S3 object without opening the
 bucket. Generate them server-side after an auth check, keep expiry short, choose
 object keys on the server, and remember they can't outlive the signing credentials.
+
+## Practice questions
+1. Your Lambda function generates a presigned GET URL with `ExpiresIn=86400` (24 hours),
+   but users report the link stops working after about an hour. Why?
+2. A browser upload with a presigned PUT URL fails with `SignatureDoesNotMatch`. The URL
+   was signed with `ContentType: image/png`. What should you check first?
+3. Why should the server, not the client, choose the object key for an upload URL?
+4. The upload works with `curl` but fails from your React app with a CORS error in the
+   console. What is missing?
+
+<details>
+<summary>Answers</summary>
+
+1. The URL was signed with the Lambda role's **temporary credentials**. A presigned URL
+   can't outlive the credentials that signed it, so it dies when the session token
+   expires, whatever `ExpiresIn` says.
+2. That the request sends exactly `Content-Type: image/png`. A different or missing
+   header changes what S3 calculates, so the signature no longer matches.
+3. If the client picks the key, a user could overwrite someone else's file
+   (`avatars/user-1.png`) or write into another folder. Building the key on the
+   server from the authenticated user's ID keeps each user in their own space.
+4. A **CORS rule on the bucket** that allows your site's origin and the `PUT` method
+   (and the headers you send). `curl` doesn't enforce CORS; browsers do.
+</details>
