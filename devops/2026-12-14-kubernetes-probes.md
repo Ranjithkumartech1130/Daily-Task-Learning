@@ -70,3 +70,18 @@ kubectl get pods -w                  # watch RESTARTS climb if liveness keeps fa
 Liveness = restart me, readiness = don't send me traffic, startup = give me time to
 boot. Keep liveness simple, put dependency checks in readiness, and use a startup
 probe for slow apps.
+
+## Common mistakes
+- **Same endpoint for liveness and readiness.** If `/healthz` also checks the database,
+  a short DB outage fails liveness on every Pod and Kubernetes restarts them all at
+  once. Keep liveness local and put dependency checks behind a separate readiness path.
+- **Timeouts that are too tight.** The default `timeoutSeconds` is 1 second. Under heavy
+  load (or a garbage-collection pause) a healthy app can miss it, fail liveness and get
+  restarted right when it is busiest. Measure real response times and leave headroom.
+- **Using a big `initialDelaySeconds` instead of a startup probe.** A fixed delay is
+  either too short on a slow node (restart loop) or wastes time on a fast one. A startup
+  probe waits exactly as long as the app needs, up to the limit you set.
+- **Expensive health checks.** A probe that runs a heavy SQL query every 5 seconds on
+  every replica adds real load. Health endpoints should be cheap and return quickly.
+- **No probes at all on the readiness side.** Without readiness, rolling updates send
+  traffic to Pods that are still loading, and users see errors during every deploy.
