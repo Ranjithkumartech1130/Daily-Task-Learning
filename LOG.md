@@ -1,5 +1,16 @@
 # Learning Log
 
+## 2026-12-30
+- Data Engineering: [Incremental Loads with a High-Water Mark](data-engineering/2026-12-30-incremental-loads-high-water-mark.md)
+- Web Development: [Web Workers: Moving Heavy Work Off the Main Thread](web-development/2026-12-30-web-workers-off-main-thread.md)
+- Machine Learning: [Random Forests: Bagging, OOB Score and Feature Importance](machine-learning/2026-12-30-random-forests-bagging-feature-importance.md)
+- Python: [Type Hints in Python: Optional, TypedDict, Literal, Protocol and mypy](python/2026-12-30-type-hints-and-mypy.md)
+- System Design: [Retries with Exponential Backoff and Jitter](system-design/2026-12-30-retries-exponential-backoff-jitter.md)
+- MLOps: [When to Retrain a Model: Scheduled, Drift and Performance Triggers](mlops/2026-12-30-when-to-retrain-models.md)
+- Digital Marketing: [Net Promoter Score (NPS): Calculating and Reading It Properly](digital-marketing/2026-12-30-net-promoter-score-nps.md)
+- AI: [LLM-as-a-Judge: Grading LLM Outputs with Another LLM](ai/2026-12-30-llm-as-a-judge-evaluation.md)
+- DevOps: [Linux File Permissions: chmod, chown and umask](devops/2026-12-30-linux-file-permissions-chmod-umask.md)
+
 ## 2026-12-29
 - Cybersecurity: [Path Traversal: Keeping File Access Inside Its Folder](cybersecurity/2026-12-29-path-traversal.md)
 - MLOps: [Monitoring Model Quality When Labels Arrive Late](mlops/2026-12-29-monitoring-with-delayed-labels.md)
