@@ -61,3 +61,29 @@ difference can be trusted.
 ## Takeaway
 Pick one metric, size the test before starting, run full weeks, don't stop early,
 and only call a winner when the p-value and confidence interval support it.
+
+## Practice questions
+1. After two days, variant B is ahead with p = 0.03. Your manager wants to stop the test
+   and ship B. What is the risk?
+2. Variant B shows +0.8 points with a 95% CI of (-0.3%, +1.9%). How would you report it?
+3. You tested 10 different button colours against the control, and one has p = 0.04.
+   Is that convincing?
+4. Users are split by session instead of by user ID, so a returning visitor can see both
+   versions. Why is that a problem?
+
+<details>
+<summary>Answers</summary>
+
+1. Peeking: checking repeatedly and stopping at the first p < 0.05 raises the real false
+   positive rate well above 5%. Two days also misses the weekday/weekend pattern. Run to
+   the planned sample size and full weeks.
+2. "Not significant: the true effect could be anywhere from slightly negative to about
+   +2 points." The data can't rule out zero, so either keep the current page or run a
+   larger test if the possible upside is worth it.
+3. Not on its own. With 10 comparisons at alpha 0.05, there is about a 40% chance that at
+   least one looks significant by luck (1 - 0.95^10 ≈ 0.40). Correct for multiple
+   comparisons (e.g. Bonferroni: 0.05 / 10 = 0.005) or re-test the winner.
+4. The groups are no longer independent: people who saw both versions blur the
+   difference, and frequent visitors are counted many times. Assign by a stable user ID
+   or cookie so each person stays in one variant.
+</details>
