@@ -64,3 +64,28 @@ print(list(conn.execute("SELECT * FROM daily_sales ORDER BY store_id")))
 Design every load so it can be safely re-run: define a unique key, use upsert/MERGE
 or partition overwrite, and drive runs by explicit dates. Then retries and backfills
 stop being scary.
+
+## Practice questions
+1. A daily job runs `INSERT INTO daily_sales SELECT ... WHERE sale_date = CURRENT_DATE - 1`.
+   It failed on Monday and was re-run on Wednesday. What two things go wrong?
+2. Your upsert uses `ON CONFLICT (id)`, but the table has no primary key or unique
+   constraint on `id`. What happens?
+3. When would you choose "delete the partition, then insert" over a row-by-row upsert?
+4. A load sets `loaded_at = NOW()` in every row and the dashboard compares row hashes
+   to detect changes. Why does every rerun look like a change?
+
+<details>
+<summary>Answers</summary>
+
+1. It loads Tuesday instead of Sunday (the date is relative to when it runs), and if
+   Monday's run had partly succeeded, a plain `INSERT` adds duplicate rows. Pass the
+   date explicitly and use an upsert or partition overwrite.
+2. The database rejects it: PostgreSQL and SQLite need a unique index or constraint
+   matching the conflict target. Without one there is nothing to "conflict" on.
+3. When a whole slice (a day, a store) is recomputed together, especially if rows can
+   disappear from the source. An upsert never removes rows that are gone; replacing
+   the partition in one transaction does.
+4. `NOW()` is different on every run, so the row content changes even though the
+   business data didn't. Keep audit columns out of change detection, or set them only
+   when the real values change.
+</details>
