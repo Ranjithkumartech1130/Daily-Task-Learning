@@ -75,3 +75,18 @@ analyse for disagreement, latency and errors.
 Shadow first to check the new model works on real inputs with no risk, then canary
 to check it actually improves outcomes, with promotion and rollback rules written
 down in advance.
+
+## Practice questions
+1. A new fraud model scores higher offline. Why might you run it in shadow mode first instead of going straight to a 5% canary?
+2. During a canary, users see the new model on some requests and the old one on others, and complaints rise. What routing mistake probably caused this?
+3. Shadow mode shows the new model disagrees with the old one on 12% of requests. Is that good or bad?
+4. Why should the promotion and rollback rules be written down before the canary starts?
+
+<details>
+<summary>Answers</summary>
+
+1. Shadow mode tests the model on real production inputs (feature pipeline, latency, errors, odd values) with **zero user impact**. A fraud model that wrongly blocks payments hurts real customers even at 5%.
+2. Routing was **not sticky**, e.g. random per request instead of a hash of the user ID, so one user flipped between models and got inconsistent results.
+3. On its own it is **neither**. It tells you where to look: sample the disagreements and check which model was right once labels arrive. Disagreement is expected if the new model is better; it just needs to be explained.
+4. So the decision is not made after looking at noisy early numbers and wanting the launch to succeed. Fixed thresholds (latency, error rate, business metric) make rollback automatic and unbiased.
+</details>
