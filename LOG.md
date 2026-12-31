@@ -1,5 +1,17 @@
 # Learning Log
 
+## 2026-12-31
+- System Design: [CAP Theorem and PACELC: Consistency vs. Availability](system-design/2026-12-31-cap-theorem-and-pacelc.md)
+- Cloud: [Spot Instances: Cheap Compute That Can Be Taken Back](cloud/2026-12-31-spot-instances-and-interruptions.md)
+- AI: [Semantic Caching for LLM Apps](ai/2026-12-31-semantic-caching-for-llm-apps.md)
+- Data Engineering: [Change Data Capture (CDC): Streaming Database Changes](data-engineering/2026-12-31-change-data-capture-basics.md)
+- Cybersecurity: [HTTP Security Headers: HSTS, nosniff, Referrer-Policy and Friends](cybersecurity/2026-12-31-http-security-headers.md)
+- Digital Marketing: [robots.txt and XML Sitemaps: Guiding Search Engine Crawlers](digital-marketing/2026-12-31-robots-txt-and-xml-sitemaps.md)
+- Machine Learning: [Gradient Boosting: Building a Model from Small Trees That Fix Errors](machine-learning/2026-12-31-gradient-boosting-basics.md)
+- MLOps: [Latency Percentiles and SLOs for Model Serving](mlops/2026-12-31-latency-percentiles-and-slos.md)
+- Web Development: [Server-Sent Events (SSE): Live Updates over Plain HTTP](web-development/2026-12-31-server-sent-events.md)
+- DevOps: [SSH Keys, ssh-agent and ~/.ssh/config](devops/2026-12-31-ssh-keys-agent-and-config.md)
+
 ## 2026-12-30
 - Data Engineering: [Incremental Loads with a High-Water Mark](data-engineering/2026-12-30-incremental-loads-high-water-mark.md)
 - Web Development: [Web Workers: Moving Heavy Work Off the Main Thread](web-development/2026-12-30-web-workers-off-main-thread.md)
