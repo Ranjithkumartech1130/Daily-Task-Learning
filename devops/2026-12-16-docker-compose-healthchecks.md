@@ -83,3 +83,18 @@ docker compose down -v              # stop and also delete the named volume
 dependency and use `condition: service_healthy` (or
 `service_completed_successfully` for one-off jobs) so services start only when
 what they need is really ready.
+
+## Practice questions
+1. Your API has `depends_on: [db]` and still crashes with "connection refused" on the first `docker compose up`. Why, and what is the fix?
+2. What is `start_period` for, and what happens to failed checks during it?
+3. A healthcheck uses `curl -f http://localhost:8000/health` but the container always shows `unhealthy`, even though the app works from your browser. What should you check first?
+4. Which `depends_on` condition fits a database migration container, and why not `service_healthy`?
+
+<details>
+<summary>Answers</summary>
+
+1. The short form only waits for the database **container to start**, not for Postgres to accept connections. Add a healthcheck (e.g. `pg_isready`) to `db` and use `condition: service_healthy` in the API's `depends_on`. The app should still retry connections.
+2. It is a grace period for slow-starting services. Failed checks during it don't count toward `retries`, so the container isn't marked `unhealthy` while it is still booting; a successful check ends the period early.
+3. Whether `curl` is **installed in the image** (slim images often lack it), and that the app listens on that port inside the container. Run the command with `docker compose exec <service> ...` and read `docker inspect --format '{{json .State.Health}}' <container>`.
+4. `service_completed_successfully`: a migration job runs once and exits, so it is never "healthy". This condition waits until it exits with code 0, and blocks dependents if it fails.
+</details>
