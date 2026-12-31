@@ -83,3 +83,20 @@ curl -i -X OPTIONS http://127.0.0.1:8000/ \
 CORS is the server telling the browser which other origins may read its responses.
 Allowlist specific origins, handle the `OPTIONS` preflight, and remember it is a
 browser safety rule, not API security.
+
+## Common mistakes
+- **Fixing CORS in the frontend.** Adding `Access-Control-Allow-Origin` to the
+  *request* (or to `fetch` options) does nothing. The header must come from the
+  server's *response*. For local dev, a dev-server proxy (e.g. Vite's `server.proxy`)
+  avoids the cross-origin call entirely.
+- **Reflecting any `Origin` with credentials.** Echoing back whatever `Origin` the
+  request sends, plus `Access-Control-Allow-Credentials: true`, lets every website
+  read your logged-in users' data. Compare against an allowlist.
+- **Forgetting the preflight route.** Auth middleware or a router that only handles
+  `GET`/`POST` returns 401/404/405 to the `OPTIONS` request, and the browser blocks
+  the real call. Let `OPTIONS` through without auth and answer it with 204.
+- **No CORS headers on error responses.** If a 500 or 401 response lacks
+  `Access-Control-Allow-Origin`, the browser hides the real error and shows a CORS
+  message instead, which sends you debugging the wrong thing.
+- **Treating "null" as safe.** Sandboxed iframes and `file://` pages send
+  `Origin: null`; never put `null` on the allowlist.
