@@ -78,3 +78,62 @@ thanks to `wraps`).
 A decorator is "a function that wraps a function". Use `functools.wraps` every time,
 add one more layer of nesting when the decorator needs arguments, and only retry
 the specific exceptions you expect.
+
+## Further example: one decorator for sync and async functions
+A plain wrapper around an `async def` function only times how long it takes to
+*create* the coroutine, not to run it. Check the function type and return a
+matching wrapper:
+```python
+import asyncio
+import functools
+import inspect
+import time
+
+
+def timed(func):
+    """Works on both normal and async functions."""
+    if inspect.iscoroutinefunction(func):
+        @functools.wraps(func)
+        async def async_wrapper(*args, **kwargs):
+            start = time.perf_counter()
+            try:
+                return await func(*args, **kwargs)
+            finally:
+                print(f"{func.__name__} took {time.perf_counter() - start:.2f}s")
+        return async_wrapper
+
+    @functools.wraps(func)
+    def wrapper(*args, **kwargs):
+        start = time.perf_counter()
+        try:
+            return func(*args, **kwargs)
+        finally:
+            print(f"{func.__name__} took {time.perf_counter() - start:.2f}s")
+    return wrapper
+
+
+@timed
+def resize(n):
+    time.sleep(0.1)
+    return f"resized {n} images"
+
+@timed
+async def fetch_all(n):
+    await asyncio.sleep(0.2)
+    return f"fetched {n} pages"
+
+print(resize(3))
+print(asyncio.run(fetch_all(5)))
+print(inspect.iscoroutinefunction(fetch_all))
+```
+Output:
+```
+resize took 0.10s
+resized 3 images
+fetch_all took 0.20s
+fetched 5 pages
+True
+```
+The `try/finally` means the time is printed even when the function raises, and
+because the async wrapper is itself `async def`, frameworks that check
+"is this a coroutine function?" (FastAPI, pytest-asyncio) still treat it correctly.
