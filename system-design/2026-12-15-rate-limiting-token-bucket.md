@@ -63,3 +63,60 @@ and return `429` when `allow()` is `False`.
 Token bucket = "allow short bursts, enforce an average rate". Use `time.monotonic()`
 for elapsed time, share state in Redis when you have several servers, and always
 send `429` with `Retry-After` so clients can back off politely.
+
+## Further example: per-client buckets with a Retry-After value
+A real limiter keeps one bucket per API key and tells blocked clients how long to
+wait. Passing the clock in as `now` makes the logic easy to test:
+```python
+import math
+
+
+class TokenBucket:
+    def __init__(self, capacity, refill_rate, now):
+        self.capacity, self.refill_rate = capacity, refill_rate
+        self.tokens, self.last = capacity, now
+
+    def take(self, now, cost=1):
+        """Return (allowed, retry_after_seconds)."""
+        self.tokens = min(self.capacity, self.tokens + (now - self.last) * self.refill_rate)
+        self.last = now
+        if self.tokens >= cost:
+            self.tokens -= cost
+            return True, 0
+        wait = (cost - self.tokens) / self.refill_rate
+        return False, math.ceil(round(wait, 6))   # whole seconds; round() avoids float noise
+
+
+class RateLimiter:
+    """One bucket per API key, created on first use."""
+    def __init__(self, capacity, refill_rate):
+        self.capacity, self.refill_rate = capacity, refill_rate
+        self.buckets = {}
+
+    def check(self, key, now):
+        if key not in self.buckets:
+            self.buckets[key] = TokenBucket(self.capacity, self.refill_rate, now)
+        allowed, retry = self.buckets[key].take(now)
+        return (200, {}) if allowed else (429, {"Retry-After": str(retry)})
+
+
+limiter = RateLimiter(capacity=3, refill_rate=0.5)   # burst 3, then 1 request every 2 s
+requests = [(0.0, "alice"), (0.1, "alice"), (0.2, "alice"), (0.3, "alice"),
+            (0.3, "bob"), (1.0, "alice"), (2.4, "alice")]
+for t, key in requests:
+    status, headers = limiter.check(key, now=t)
+    print(f"t={t:>3}s {key:5} -> {status} {headers}")
+```
+Output:
+```
+t=0.0s alice -> 200 {}
+t=0.1s alice -> 200 {}
+t=0.2s alice -> 200 {}
+t=0.3s alice -> 429 {'Retry-After': '2'}
+t=0.3s bob   -> 200 {}
+t=1.0s alice -> 429 {'Retry-After': '1'}
+t=2.4s alice -> 200 {}
+```
+Alice's burst of three is allowed, the fourth gets `429` with an honest wait time,
+and Bob is unaffected because he has his own bucket. In production, evict idle
+buckets (or store them in Redis with a TTL) so the dict doesn't grow forever.
