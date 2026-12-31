@@ -69,3 +69,18 @@ close rate, so improving onboarding or the first-order offer is the best next te
 ## Takeaway
 Measure every stage of the funnel, judge spend by CAC against margin-based LTV,
 and fix the stage with the biggest drop-off before buying more traffic.
+
+## Common mistakes
+- **Blended CAC only.** Dividing all spend by all new customers mixes in organic,
+  referral and repeat buyers, so paid channels look cheaper than they are. Track
+  paid CAC per channel alongside the blended number.
+- **Using revenue LTV against CAC.** An LTV built on revenue instead of gross
+  margin overstates value; a "3:1" ratio on revenue can be under 1:1 on profit for
+  a low-margin product.
+- **Leaving costs out of CAC.** Agency fees, creative production, tools and sales
+  salaries are part of acquiring customers. Ad spend alone flatters the number.
+- **Guessing lifetime too early.** A two-month-old product can't know customers
+  stay "2 years". Base LTV on observed cohort retention and update it as data comes in.
+- **Mixing attribution windows.** Comparing a campaign measured on 7-day click with
+  one measured on 28-day click makes the longer window look better for no real
+  reason. Use the same window and model everywhere.
