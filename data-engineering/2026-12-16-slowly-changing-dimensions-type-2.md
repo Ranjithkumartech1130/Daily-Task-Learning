@@ -79,6 +79,24 @@ To find the version valid on a sale date:
 (or store `customer_sk` in the fact table at load time). In dbt, **snapshots**
 automate this pattern.
 
+## Common mistakes
+- **Inserting before expiring.** If step 2 runs first, the changed customer still has
+  an old current row, the `LEFT JOIN` finds it, and the new version is never inserted.
+  Keep the order expire → insert, ideally inside one transaction.
+- **Overlapping or gapped validity ranges.** With `BETWEEN` (inclusive on both ends),
+  the old row must end the day **before** the new one starts (`2026-12-15` /
+  `2026-12-16` above). Ending both on the same day makes a sale on that date match two
+  rows and double-counts it in joins.
+- **Comparing columns that can be NULL with `<>`.** `NULL <> 'Pune'` is NULL, not true,
+  so a change from or to NULL is silently missed. Use `IS DISTINCT FROM` (Postgres,
+  Snowflake, BigQuery) or `IS NOT` in SQLite, or compare a hash of the tracked columns.
+- **Joining facts on the business key without a date condition.** `ON d.customer_id =
+  f.customer_id` alone matches every version, multiplying fact rows. Add the date
+  range, or `is_current = 1` if you really want today's attributes.
+- **Tracking every column.** Versioning on columns that change constantly (last login,
+  loyalty points) makes the dimension grow huge. Only track columns whose history
+  matters for reporting; treat the rest as Type 1.
+
 ## Takeaway
 Use Type 1 when history doesn't matter, Type 2 when reports must reflect what was
 true at the time. Expire-then-insert with surrogate keys and validity dates keeps
