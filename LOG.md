@@ -1,5 +1,12 @@
 # Learning Log
 
+## 2027-01-01
+- Cybersecurity: [Timing Attacks and Constant-Time Comparison](cybersecurity/2027-01-01-timing-attacks-constant-time-compare.md)
+- Python: [Python logging Basics: Loggers, Levels, Handlers and Formatters](python/2027-01-01-logging-module-basics.md)
+- Machine Learning: [Data Leakage: When Your Validation Score Is Too Good to Be True](machine-learning/2027-01-01-data-leakage.md)
+- DevOps: [git bisect: Finding the Commit That Broke Things](devops/2027-01-01-git-bisect.md)
+- Web Development: [localStorage, sessionStorage and IndexedDB: Choosing Browser Storage](web-development/2027-01-01-localstorage-sessionstorage-indexeddb.md)
+
 ## 2026-12-31
 - System Design: [CAP Theorem and PACELC: Consistency vs. Availability](system-design/2026-12-31-cap-theorem-and-pacelc.md)
 - Cloud: [Spot Instances: Cheap Compute That Can Be Taken Back](cloud/2026-12-31-spot-instances-and-interruptions.md)
