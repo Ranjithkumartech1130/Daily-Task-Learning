@@ -81,6 +81,33 @@ merge 5: ('lo', 'w') -> low
 ```
 The suffix "est" and the word "low" became single tokens because they were frequent.
 
+## Practice questions
+1. Why does a byte-level BPE tokenizer never need an "unknown" token?
+2. In the toy trainer, what is merge 6, and why could a different implementation pick
+   a different pair at that step?
+3. A model is asked how many times the letter "r" appears in a long word and gets it
+   wrong. How can tokenization explain this?
+4. The same sentence written in English and in a less common script costs noticeably
+   more tokens in the second case. Why?
+
+<details>
+<summary>Answers</summary>
+
+1. It starts from all 256 possible byte values, and every string is a sequence of
+   bytes. In the worst case a rare character is encoded as several byte tokens, but it
+   can always be encoded.
+2. Running the loop for one more step gives `('n', 'e') -> ne` with count 6. It is
+   tied with `('e', 'w')` and `('w', 'est</w>')` (both 6); `max()` returns the first
+   pair it counted. Real tokenizers need a fixed tie-break rule so training is
+   reproducible.
+3. The model sees a few multi-letter token IDs, not individual letters, so the letters
+   inside a token aren't directly visible to it. It has to have learned spelling
+   indirectly, which is unreliable.
+4. BPE merges are learned from the training text. Scripts that appear less often get
+   fewer merges, so their words are split into many small pieces (often single bytes),
+   which means more tokens, more cost and less text fitting in the context window.
+</details>
+
 ## Takeaway
 Tokens are learned chunks of frequent character sequences. Think in tokens when
 you budget prompts, and remember that rare words, numbers and some languages split
