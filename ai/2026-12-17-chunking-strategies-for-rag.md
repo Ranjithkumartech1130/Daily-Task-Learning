@@ -77,6 +77,68 @@ This produces 4 chunks of about 29–35 words. Each chunk starts with the last
 sentence of the previous one, and every chunk keeps its source and section for
 citations.
 
+## Further example: heading-aware chunks for Markdown docs
+For wikis and docs, splitting on headings usually beats a word count: each
+section is already one topic. Prepending the heading path ("Deploy Guide >
+Production > Rollback") gives the embedding context that the section body alone
+lacks.
+```python
+import re
+
+
+def chunk_markdown(md: str, source: str):
+    """One chunk per section; the heading path is prepended to the text."""
+    chunks, path, lines = [], [], []
+
+    def flush():
+        body = "\n".join(lines).strip()
+        if body:
+            title = " > ".join(path)
+            chunks.append({"source": source, "section": title,
+                           "text": f"{title}\n{body}"})
+        lines.clear()
+
+    for line in md.splitlines():
+        m = re.match(r"^(#{1,6})\s+(.*)", line)
+        if m:
+            flush()
+            level = len(m.group(1))
+            path[:] = path[:level - 1] + [m.group(2).strip()]
+        else:
+            lines.append(line)
+    flush()
+    return chunks
+
+
+doc = """# Deploy Guide
+Read this before your first release.
+
+## Staging
+Push to the `staging` branch. CI deploys it in about 5 minutes.
+
+## Production
+### Approvals
+Two reviewers must approve the release PR.
+### Rollback
+Run `make rollback VERSION=<previous>` and post in #releases.
+"""
+
+for c in chunk_markdown(doc, "docs/deploy.md"):
+    print(repr(c["section"]), "->", c["text"].splitlines()[1])
+```
+Output:
+```
+'Deploy Guide' -> Read this before your first release.
+'Deploy Guide > Staging' -> Push to the `staging` branch. CI deploys it in about 5 minutes.
+'Deploy Guide > Production > Approvals' -> Two reviewers must approve the release PR.
+'Deploy Guide > Production > Rollback' -> Run `make rollback VERSION=<previous>` and post in #releases.
+```
+The empty "Production" section produces no chunk, and a question like "how do I
+roll back?" now matches a chunk that says both "Production" and "Rollback". Two
+things to add for real docs: skip `#` lines inside fenced code blocks (they are
+comments, not headings), and pass very long sections through the sentence-aware
+chunker above.
+
 ## Takeaway
 Split along the document's natural boundaries, keep chunks focused on one idea,
 add a small overlap and useful metadata, and test retrieval quality with real
