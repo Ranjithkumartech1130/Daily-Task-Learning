@@ -76,6 +76,24 @@ The ideal for going from 3 to 4 servers is 25%, and the ring gets close to it.
 
 (MD5 is fine here because we only need an even spread, not security.)
 
+## Common mistakes
+- **Using a per-process hash.** Python's built-in `hash()` on strings is
+  randomised per process (`PYTHONHASHSEED`), so two app servers would build
+  different rings and send the same key to different caches. Use a stable hash
+  such as MD5, SHA-1 or MurmurHash.
+- **Too few virtual nodes.** With one point per server the arcs are very uneven,
+  and one node can own a large share of the keys. Use many virtual nodes per server
+  and check the actual key distribution.
+- **Clients with different server lists.** If one client has `cache-d` in its ring
+  and another doesn't, they disagree about key owners. Distribute the membership
+  list from one source (config service, service discovery) and update it together.
+- **Forgetting that moved keys start cold.** Consistent hashing reduces how many
+  keys move, but the moved keys still miss on their new server. Add capacity before
+  peak traffic, not during it.
+- **Ignoring hot keys.** The ring balances *key counts*, not *traffic*. A single
+  very popular key still lands on one server; handle it with replication or a
+  local cache in front.
+
 ## Takeaway
 If the number of servers can change, don't use `hash % N`. Put servers and keys on a
 hash ring, give each server many virtual nodes, and only about `1/N` of keys move
