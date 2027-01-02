@@ -1,5 +1,12 @@
 # Learning Log
 
+## 2027-01-02
+- System Design: [Backpressure and Load Shedding: Staying Up Under Overload](system-design/2027-01-02-backpressure-and-load-shedding.md)
+- AI: [Managing Chat History in the Context Window](ai/2027-01-02-managing-chat-history-context-window.md)
+- Data Engineering: [Surrogate Keys vs. Natural Keys](data-engineering/2027-01-02-surrogate-vs-natural-keys.md)
+- Digital Marketing: [Structured Data with JSON-LD: Helping Search Engines Understand a Page](digital-marketing/2027-01-02-structured-data-json-ld.md)
+- MLOps: [Champion vs. Challenger: Automated Model Promotion Gates](mlops/2027-01-02-champion-challenger-promotion-gates.md)
+
 ## 2027-01-01
 - Cybersecurity: [Timing Attacks and Constant-Time Comparison](cybersecurity/2027-01-01-timing-attacks-constant-time-compare.md)
 - Python: [Python logging Basics: Loggers, Levels, Handlers and Formatters](python/2027-01-01-logging-module-basics.md)
