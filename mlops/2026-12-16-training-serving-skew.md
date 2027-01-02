@@ -73,6 +73,34 @@ x_live = build_features({"amount": 120.0, "day_of_week": "Mon"}, serving_stats)
 assert x_live == X_train[0], "training/serving skew detected!"   # parity test
 ```
 
+## Practice questions
+1. Offline AUC is 0.91, but a week after launch the live AUC is 0.78. The input
+   data looks the same as last year's. Is this more likely drift or skew, and what
+   would you check first?
+2. Why is recomputing the mean and standard deviation on live traffic at serving
+   time a source of skew, even though the formula is the same?
+3. In the training data, a missing `amount` was stored as `NaN` and imputed with
+   the median. The API sends `0` when the field is empty. What goes wrong?
+4. What does a parity test compare, and where should it run?
+
+<details>
+<summary>Answers</summary>
+
+1. Skew is more likely: the world didn't change, but the model's live inputs may
+   be built differently. Log the features the service actually sends to the model
+   and compare them, column by column, with the training features for the same
+   records.
+2. The live statistics describe a different (often small or shifting) sample, so
+   the same raw value maps to a different scaled value than it did in training.
+   The model learned weights for the training scaling, so its inputs are now off.
+3. The model learned that "missing" looks like the median amount. In production,
+   missing values arrive as a real `0`, a very different value, so those rows get
+   systematically wrong predictions and nothing raises an error.
+4. It feeds the same raw records through the training feature code and the serving
+   feature code and asserts the resulting feature vectors are identical. It should
+   run in CI on every change to either path, using a fixed sample of real records.
+</details>
+
 ## Takeaway
 Write feature logic once, ship the fitted preprocessing with the model, and test
 that training and serving produce identical vectors for the same input.
