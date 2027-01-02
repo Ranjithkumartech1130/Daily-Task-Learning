@@ -74,6 +74,21 @@ curl -i http://127.0.0.1:8000/                                 # 200 + ETag head
 curl -i -H 'If-None-Match: "<etag-from-above>"' http://127.0.0.1:8000/   # 304
 ```
 
+## Common mistakes
+- **Long `max-age` on un-fingerprinted files.** Serving `/app.js` with
+  `max-age=31536000` means users keep the old file after a deploy, and you can't
+  recall it. Only cache for a long time when the URL changes with the content.
+- **Long cache on HTML.** If `index.html` is cached for a day, it keeps pointing at
+  old asset filenames, so the fingerprinting trick never kicks in.
+- **Using `no-cache` for secrets.** `no-cache` still lets the response be stored on
+  disk. Bank statements, tokens and other private data need `no-store`.
+- **Letting a CDN cache personalised responses.** A logged-in page without
+  `private` (or with `public`) can be served to the next visitor. Mark user-specific
+  responses `private`, and make the CDN vary on anything that changes the body.
+- **ETags that change on every request.** An ETag built from a timestamp or a
+  random value means `If-None-Match` never matches, so you pay for revalidation
+  and still send the full body every time. Derive it from the content or version.
+
 ## Takeaway
 Cache fingerprinted assets for a year with `immutable`, make HTML `no-cache` with
 an `ETag`, use `no-store` for sensitive data, and remember that `no-cache` means
